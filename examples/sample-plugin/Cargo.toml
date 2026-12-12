@@ -1,0 +1,26 @@
+[package]
+name = "starpie-sample-plugin"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+license = "MIT"
+description = "A minimal native StarPie JSON-buffer ABI v1 plugin"
+default-run = "package"
+
+[lib]
+name = "starpie_sample"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "package"
+path = "src/bin/package.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+
+[workspace]

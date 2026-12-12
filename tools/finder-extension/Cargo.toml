@@ -1,0 +1,23 @@
+[package]
+name = "starpie-finder-extension"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSBundle", "NSError", "NSExtensionContext", "NSLocale", "NSPathUtilities", "NSSet", "NSString", "NSURL"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSMenu", "NSMenuItem", "NSRunningApplication", "NSWorkspace", "block2"] }
+block2 = "0.6"
+libc = "0.2"
+dispatch2 = { version = "0.3", features = ["objc2"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

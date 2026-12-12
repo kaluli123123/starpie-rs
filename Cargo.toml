@@ -1,0 +1,55 @@
+[package]
+name = "starpie-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+description = "An all-Rust native radial menu and gesture workspace for macOS and Windows"
+default-run = "starpie-rs"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+eframe = { version = "0.37", default-features = false, features = ["accesskit", "default_fonts", "system_fonts", "wgpu", "clipboard", "links"] }
+egui = "0.37"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "ico", "webp"] }
+rfd = "0.17"
+directories = "6"
+tempfile = "3"
+enigo = "0.6"
+xcap = "0.9.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls", "multipart"] }
+base64 = "0.22"
+arboard = "3"
+open = "5"
+shell-words = "1"
+libloading = "0.8"
+sha2 = "0.10"
+tray-icon = "0.24"
+raw-window-handle = "0.6"
+resvg = "0.47"
+zip = { version = "2.4", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-graphics = "0.25"
+core-foundation = "0.10"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-vision = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-foundation = "0.3"
+libc = "0.2"
+block2 = "0.6"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Accessibility", "Win32_Graphics_Gdi", "Win32_System_Threading", "Win32_System_Registry", "Win32_System_LibraryLoader", "Win32_System_Com", "Win32_UI_Shell", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints", "Win32_Security", "Win32_System_RemoteDesktop", "Win32_System_Power", "Win32_System_WinRT", "Win32_System_JobObjects", "Foundation", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+roxmltree = "0.21"

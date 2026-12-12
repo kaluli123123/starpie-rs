@@ -1,0 +1,11 @@
+{
+  "abi_version": 1,
+  "id": "starpie-sample",
+  "name": "StarPie Sample",
+  "version": "1.0.0",
+  "author": "StarPie Rust contributors",
+  "description": "A native Rust greeting action. No filesystem, network, or input access is needed.",
+  "capabilities": [],
+  "actions": ["hello"],
+  "library": "libstarpie_sample.dylib"
+}
